@@ -254,11 +254,11 @@ Ví dụ: HELLO|Quyen|5001|online
 sequenceDiagram
     autonumber
     participant Q as Máy Quyên (UDP :9999)
-    participant D as Máy Diễm (Thread 3: UDP Listener)
+    participant D as Máy Diễm (Thread 03: UDP Listener)
     participant SS as Diễm: SharedState (RLock)
     participant UI as Diễm: MainWindow (Thread 1)
 
-    loop Định kỳ mỗi 3 giây (Thread 2 - Broadcaster)
+    loop Định kỳ mỗi 03 giây (Thread 02 - Broadcaster)
         Q->>D: UDP Broadcast: "HELLO|Quyen|5001|online"
     end
     D->>SS: upsert_peer("Quyen", ip, 5001, "online")
@@ -273,7 +273,7 @@ sequenceDiagram
     D->>UI: signals.peer_list_updated.emit()
 
     Note over Q,D: Quyên tắt ứng dụng / mất mạng (> 10 giây im lặng)
-    loop Quét mỗi 1 giây
+    loop Quét mỗi 01 giây
         D->>SS: remove_expired_peers(timeout_sec=10.0)
     end
     SS-->>D: [PeerInfo("Quyen")]
