@@ -333,13 +333,13 @@ Khi một người dùng đang trò chuyện với đối tác hiện tại (`ac
 sequenceDiagram
     autonumber
     participant Q as Máy Quyên (Peer)
-    participant D_TCP as Máy Diễm (Thread 4/5/6)
+    participant D_TCP as Máy Diễm (Thread 04/05/06)
     participant D_SS as Diễm: SharedState
     participant D_UI as Diễm: MainWindow (Active = Phát)
 
-    Note over Q,D_UI: 1. Diễm đang chat với Phát. Quyên gõ "/chat Diem"
+    Note over Q,D_UI: 01. Diễm đang chat với Phát. Quyên gõ "/chat Diem".
     Q->>D_TCP: TCP 3-Way Handshake (SYN -> SYN,ACK -> ACK)
-    D_TCP->>D_TCP: Thread 4 accept() -> sinh Thread 5 (Receiver)
+    D_TCP->>D_TCP: Thread 4 accept() -> sinh Thread 05 (Receiver)
     Q->>D_TCP: Khung TCP "HELLO|Quyen|5001|online|"
     D_TCP->>D_TCP: _rebind_connection_peer_id() -> peer_id = "ip_Q:5001"
 
@@ -349,12 +349,12 @@ sequenceDiagram
     D_SS-->>D_TCP: unread = 1 (vì active_chat là Phát)
     D_TCP->>D_UI: chat_message_received + system_notification(1 unread) + peer_list_updated
 
-    Note over Q,D_UI: 2. Diễm click "Quyen" trên Sidebar hoặc gõ "/chat Quyen"
+    Note over Q,D_UI: 02. Diễm click "Quyen" trên Sidebar hoặc gõ "/chat Quyen".
     D_UI->>D_SS: set_active_chat("ip_Q:5001")
     D_SS-->>D_UI: Reset unread = 0, trả về lịch sử tin nhắn
     D_UI->>D_UI: Vẽ lịch sử kèm vạch đỏ "──── 1 unread ────"
 
-    Note over Q,D_UI: 3. Quyên gửi file qua Thread 6 (64KB/chunk)
+    Note over Q,D_UI: 03. Quyên gửi file qua thread 06 (64KB/chunk).
     Q->>D_TCP: "FILE|slides.pdf|2516582|" + raw bytes (chunks 64KB)
     loop Đọc từng chunk 64KB bằng recv_exact()
         D_TCP->>D_TCP: Ghi xuống downloads/slides.pdf (hoặc slides(1).pdf nếu trùng)
