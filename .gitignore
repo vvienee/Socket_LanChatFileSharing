@@ -21,6 +21,6 @@ downloads/*
 .DS_Store
 Thumbs.db
 
+# markdown.
 report.md
-instruction_test.md
-instruction_wireshark.md
+instruction.md
