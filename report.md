@@ -414,10 +414,10 @@ flowchart LR
     CHK -->|"Có (Slash Command)"| PARSE["CommandParser tách lệnh (maxsplit=1)<br/>Bọc bảo vệ _guarded() chống crash"]
     PARSE --> C1["/list -> In bảng Peer online/away & unread"]
     PARSE --> C2["/chat target -> Tìm Peer, mở TCP,<br/>đặt active_chat & hiển thị tin unread"]
-    PARSE --> C3["/send filepath -> Kiểm tra file, chạy Thread 6"]
+    PARSE --> C3["/send filepath -> Kiểm tra file, chạy Thread 06"]
     PARSE --> C4["/leave -> Gửi BYE|, đóng TCP, active_chat=None"]
     PARSE --> C5["/status online/away -> Cập nhật & phát UDP ngay"]
-    PARSE --> C6["/help -> In hướng dẫn 7 lệnh"]
+    PARSE --> C6["/help -> In hướng dẫn 07 lệnh"]
     PARSE --> C7["/quit -> shutdown() idempotent & app.quit()"]
 ```
 *Sơ đồ 4.1: Luồng xử lý lệnh trong `CommandParser` và đồng bộ thao tác trên GUI.*
