@@ -129,22 +129,22 @@ Hệ thống tuân thủ chặt chẽ mô hình 6 luồng do đề bài đề xu
 ```mermaid
 flowchart TD
     subgraph A["Phân hệ A: core/ (UDP Discovery & SharedState)"]
-        T2["Thread 2: UDP Broadcaster<br/>(Chu kỳ 3s / wake ngay)"]
-        T3["Thread 3: UDP Listener (:9999)<br/>& Quét Timeout (10s)"]
+        T2["Thread 02: UDP Broadcaster<br/>(Chu kỳ 3s / wake ngay)"]
+        T3["Thread 03: UDP Listener (:9999)<br/>& Quét Timeout (10s)"]
         SS[("SharedState (threading.RLock)<br/>- _peers: Dict<br/>- _histories: Dict<br/>- _unread: Dict<br/>- _active_id")]
     end
 
     subgraph B["Phân hệ B: network/ (TCP Framing & File Transfer)"]
-        T4["Thread 4: TCP Acceptor<br/>(Listen trên --port)"]
-        T5["Thread 5: TCP Receiver<br/>(1 luồng / mỗi Peer)"]
-        T6["Thread 6: File Sender<br/>(1 luồng / lượt gửi file)"]
+        T4["Thread 04: TCP Acceptor<br/>(Listen trên --port)"]
+        T5["Thread 05: TCP Receiver<br/>(1 luồng / mỗi Peer)"]
+        T6["Thread 06: File Sender<br/>(1 luồng / lượt gửi file)"]
         PROTO["network/protocol.py<br/>HELLO | MSG | FILE | BYE<br/>+ recv_exact()"]
         DISK[("Thư mục downloads/<br/>(Lưu file & Xóa file lỗi)")]
     end
 
     subgraph C["Phân hệ C: ui/ & main.py (PySide6 GUI)"]
         SIG["AppSignals (QObject)<br/>Qt.QueuedConnection"]
-        T1["Thread 1 (Main): MainWindow<br/>- Sidebar + Unread Badge<br/>- QTextEdit (Read-only)<br/>- QProgressBar<br/>- HistoryLineEdit"]
+        T1["Thread 01 (Main): MainWindow<br/>- Sidebar + Unread Badge<br/>- QTextEdit (Read-only)<br/>- QProgressBar<br/>- HistoryLineEdit"]
         CMD["CommandParser<br/>(/list, /chat, /send, /leave,<br/>/status, /help, /quit)"]
     end
 
